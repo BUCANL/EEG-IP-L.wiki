@@ -1,5 +1,3 @@
-# Running Your First Job
-
 Assuming you are running a fresh instance of Matlab, first begin by [opening](opening-eeglab) EEGLAB.
 
 After being presented with the first GUI, navigate to File > Batch > Run history template batch:
@@ -66,5 +64,5 @@ Below is an example of a completely filled in GUI with three participants files:
 ![pop_runhtb_filledin](/uploads/dedcfa9395b03845bc225eb76d6a4845/pop_runhtb_filledin.png)
 
 *** 
-[ :arrow_right: **Next Step**](tuning-pipeline-configs)
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :arrow_right: **Next Step**](pipeline-cluster-configuration)
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
