@@ -1,4 +1,3 @@
-# Developer Workflow
 1. The master branch should be considered a stable working version of the pipeline. 
 2. All development should be made on the dev branch. 
 3. The development branch itself should not be pushed to and instead should be pulled into.
@@ -13,3 +12,7 @@
 3. Do development here.
 4. `git push origin <your branch name>`
 5. From the web interface submit a pull request to the development branch
+
+*** 
+
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
