@@ -5,6 +5,6 @@ hello world
 ***
 [ :arrow_left: **Previous Stage**](init-scripts)
 
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
 
 [ :arrow_right: **Next Stage**](staging)
