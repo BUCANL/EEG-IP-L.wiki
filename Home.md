@@ -26,7 +26,7 @@ EEG = eeg_checkset(EEG);
 # Navigation  
 **The Face13 Tutorial**
 * **Source to raw:** EEG init and BIDS-ifying
-    * [Assumptions and Dependencies](assumptions)
+    * [Assumptions and Dependencies](Assumptions and Dependencies)
     * [Downloading the Sample](install-download)
     * [Init Scripts](init-scripts)
     * [BIDS-ifying](bidsifying)
