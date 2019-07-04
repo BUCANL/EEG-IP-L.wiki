@@ -1,5 +1,3 @@
-# Downloading
-
 **Unix/Linux/MacOS**
 
 Git is usually available on Unix/Linux/MacOS by default, if you do not have git please consult your operating system documentation for assistance. 
@@ -30,8 +28,8 @@ mv bids_lossless_eeg my_project
 ```
 
 *** 
-[ :arrow_left: **Previous Stage**](assumptions)
+[ :arrow_left: **Previous Stage**](assumptions-and-dependencies)
 
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
 
-[ :arrow_right: **Next Step**](init-scripts)
+[ :arrow_right: **Next Step**](initialization-scripts)
