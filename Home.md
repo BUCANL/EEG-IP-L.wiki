@@ -33,7 +33,7 @@ EEG = eeg_checkset(EEG);
     * [Staging](staging)
 * **Raw to lossless:** Running the pipeline
     * [Opening EEGLAB](opening-eeglab)
-    * [Setup Context Config](configuring-context-config)
+    * [Setup Context Config](Context-Config)
     * [Configuring the Remote](configuring-remote)
     * [Running Your First Job](running-your-first-job)
 * **Lossless to QC:** Quality control and more!
