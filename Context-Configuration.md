@@ -1,8 +1,6 @@
-# Context Configuration
+Using the pipeline requires [Batch Context](https://github.com/BUCANL/Batch-Context). This plugin combines the use of user configuration and job configuration settings. You will see there are four options under **File > Batch** in your EEGLAB window that are pertinent to Batch Context plugin. You can learn more about the different interfaces of Batch Context [here](https://github.com/BUCANL/Batch-Context/wiki).
 
-Using the pipeline requires [Batch Context](https://git.sharcnet.ca/bucanl_eeglab_extensions/batch_context). This plugin combines the use of user configuration and job configuration settings. You will see there are four options under **File > Batch** in your eeglab window that are pertinent to Batch Context plugin. You can learn more about the different interfaces of Batch Context [here](https://git.sharcnet.ca/bucanl_eeglab_extensions/batch_context/wikis/functions).
-
-The remainder of this page describes the minimum changes that need to be made to the default configuration files provided upon installation of the pipeline. For documentation of Batch Context, see the respective [wiki](https://git.sharcnet.ca/bucanl_eeglab_extensions/batch_context/wikis).
+The remainder of this page describes the minimum changes that need to be made to the default configuration files provided upon installation of the pipeline. For documentation of Batch Context, see the respective [wiki](https://github.com/BUCANL/Batch-Context/wiki).
 
 # Minimum Required Changes
 
@@ -36,4 +34,4 @@ By saving this file, you may load it directly in the future without having to cu
 
 *** 
 [ :arrow_right: **Next Step**](configuring-remote)
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
