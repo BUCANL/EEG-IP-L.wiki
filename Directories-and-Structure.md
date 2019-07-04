@@ -1,8 +1,3 @@
-**Table of Contents**
-
-[[_TOC_]]
-
-# Directories and Structure
 The BIDS Lossless EEG pipeline is unsurprisingly, BIDS-compliant. As such, data is to be stored in a subject-wise manner and should follow the standards introduced by BIDS. See below for examples, and [here](http://bids.neuroimaging.io/) for full BIDS documentation.
 
 The goal of this page is to provide a working understanding of how the *pipeline* is configured. As such, when folders contain external dependencies please refer to their respective documentation.
@@ -40,7 +35,7 @@ This folder contains the body of the pipeline and houses all scripts and configu
 |-------------|-------------|
 |config|This folder contains all of the configuration files and remote initialization files that are needed for the EEGLAB plugins. Configuration files will have a **.cfg** or **.txt** extension. The naming of each configuration file should mirror the script that it goes with.|
 |dependencies|Contains packages that the *pipeline* is dependent on. All folders within should be their own git repository, with their own documentation.|
-|misc|Miscellaneous support pieces such amica parameter files, EEG montage files, and event renaming files are stored here.|
+|misc|Miscellaneous support pieces such Amica parameter files, EEG montage files, and event renaming files are stored here.|
 |scripts|Folder containing all of the script files that make up processes behind the pipeline. These have the extension **.htb** and are called **H**istory **T**emplate **B**atch  as they are executed in the *batch_context* extensions.|
 |tools|Various script files to be used as in-house optimizers, diagnostics, or cleanup scripts for remotes.|
 
@@ -49,4 +44,4 @@ This folder contains the body of the pipeline and houses all scripts and configu
   
 ***  
 
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
