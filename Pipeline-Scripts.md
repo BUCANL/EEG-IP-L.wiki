@@ -1,8 +1,14 @@
-[[_TOC_]]
+**Table of Contents**
+
+- [Scalpart (s01)](#scalpart-s01)
+- [Amica (s02, s04a, s04b, s04c)](#Amica-s02-s04a-s04b-s04c)
+- [Compart (s03)](#compart-s03)
+- [Concat and Dipfit (s05)](#concat-and-dipfit-s05)
+
 # Pipeline Scripts
 This section is designed to outline the key procedures of each of the pipeline scripts. 
 
-# Scalpart  (s01)
+# Scalpart (s01)
 1. Load  an initialized *_eeg.set file
 2. Standard Deviation or quantiles used to reject comically bad epochs (% goes to bad channel)  
 3. Re-reference to interpolated average site of MNI surface: without flagged channels   
@@ -21,9 +27,9 @@ This section is designed to outline the key procedures of each of the pipeline s
 | Variable            | Default in Config File                           | Description |
 |--------------------|--------------------------------------------------|-------------|
 | [in_path]          | []   |     Relative path to input data files assuming cd = work_path        |
-| [montage_info] |  | Montage information to fit channel locations on a standard surface. This can be a transformations matrix (e.g. [-.14,-22,-48,-.07,0,-1.57,1080,1260,1240]), or a a file containing a transformation matrix (e.g. [batch_dfn]_transmat.mat), or a BIDS channel location tsv file (assuming that during BIDS init the channels were coregistered to the standard surface). |
+| [montage_info] |  | Montage information to fit channel locations on a standard surface. This can be a transformations matrix (e.g. [-.14,-22,-48,-.07,0,-1.57,1080,1260,1240]), or a file containing a transformation matrix (e.g. [batch_dfn]_transmat.mat), or a BIDS channel location tsv file (assuming that during BIDS init the channels were coregistered to the standard surface). |
 | [staging_script] | derivatives/lossless/code/scripts/staging_script.m | Script file path/name that creates marks based on events in the raw data file. |
-| [recur_sec]        | 1      |      Recurrence (sec) for artifact detection epoching       |
+| [recur_sec]        | 1      |      Recurrence (sec) for artefact detection epoching       |
 | [limit_sec]        | [0 1] |    Limits (sec) for artifact detection epoching         |
 | [sd_t_meth]        | q    | Method used for **identifying** outlying epochs (e.g. 'q' (quantiles), 'z' (z-score), or 'na')           |
 | [sd_t_vals]        | [.3 .7]   | Percentage trim for confidence intervals during epoch std/quantile criteria for **identifying** outlying epochs (e.g. [.3 .7])   |
@@ -61,7 +67,7 @@ This section is designed to outline the key procedures of each of the pipeline s
 | [min_gap_ms] | 2000 | Minimum time (ms) to allow between periods marked for rejection |
 | [out_path]         | []  | Relative path to output data files assuming cd = work_path            |
 | [amica_param_file] | derivatives/lossless/code/misc/amica15_default.param | template amicadefs.param file to modify     |
-| [amica_threads_s02] | 8 | number of threads to use for running s02 amica script |
+| [amica_threads_s02] | 8 | number of threads to use for running s02 Amica script |
 
 ![diag111](/uploads/a9c836eef4244f3c251a3f36ce19cc4f/diag111.png)
 
@@ -80,9 +86,9 @@ Versions
 
 | Variable    | Default in Config File                                       | Description |
 |-------------|--------------------------------------------------------------|-------------|
-| [dep_path]  | derivatives/lossless/code/dependencies/eeglab_asr_amica/plugins/amica |   Relative path to amica executable program assuming cd = work_path           |
+| [dep_path]  | derivatives/lossless/code/dependencies/eeglab_asr_amica/plugins/amica |   Relative path to Amica executable program assuming cd = work_path           |
 | [in_path]   | [] |   Relative path to input data files assuming cd = work_path           |
-| [amica_ver] | amica15    |   Name of the amica executable program  version        |
+| [amica_ver] | amica15    |   Name of the Amica executable program  version        |
 
 # Compart (s03)
 
@@ -127,9 +133,9 @@ Versions
 | [sd_t_f_vals] |  | Percentage trim for confidence intervals during epoch standard deviation criteria (e.g. [.3 .7], leave empty for 'fixed') |
 | [sd_t_f_o] | 0.2 | z threshold for flagging epochs during fixed standard deviation criteria (e.g. .2) |
 | [min_gap_ms] | 2000  |    Minimum time (ms) to allow between periods marked for rejection         |
-| [icr_crit] | 0.05 | False discovery rate of component replicatablilty, measure of sensitivity % |
+| [icr_crit] | 0.05 | False discovery rate of component replicablilty, measure of sensitivity % |
 | [dip_vol] | derivatives/lossless/code/misc/standard_vol.mat | file path/name of the standard volume file used in dipole fitting |
-| [dip_mri] | derivatives/lossless/code/misc/standard_mri.mat | file path/name of the standard mri file used in dipole fitting |
+| [dip_mri] | derivatives/lossless/code/misc/standard_mri.mat | file path/name of the standard MRI file used in dipole fitting |
 | [dip_elc] | derivatives/lossless/code/misc/standard_1020.elc | file path/name of the standard electrode file used in dipole fitting |
 | [dip_transmat] | [0 0 0 0 0 0 1 1 1] | Transformation matrix to apply during dipole fit |
 | [cor_transmat] | [0,0,0,0,0,1.57,1,1,1] | The transformation matrix to apply between dipole fitting to the standard head and performing ICLabel to the EEGLAB default orientation |
@@ -139,8 +145,4 @@ Versions
 
 *** 
 
-
-*Updated/Verified by Mike Cichonski on 2019-04-04*
-
-
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
