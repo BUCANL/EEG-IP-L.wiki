@@ -1,4 +1,3 @@
-# Contacting Us
 If you have any questions or concerns about this project please do not hesitate to contact either of the individuals below:
 
 **James Desjardins**   
@@ -30,4 +29,4 @@ In the written section please provide a short but detailed description of the pr
 
 *** 
 
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
