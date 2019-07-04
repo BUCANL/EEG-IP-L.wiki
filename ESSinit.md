@@ -1,19 +1,27 @@
-[[_TOC_]]
+**Table of Contents**
+
+- [Overview](#overview)
+- [Configuration and GUI](#configuration-and-gui)
+- [Mandatory Variables](#mandatory-variables)
+- [Loading Variables](#loading-variables)
+- [Merging Variables](#merging-variables)
+- [Warping Variables](#warping-variables)
+- [Event and Marks Variables](#event-and-marks-variables)
 
 # Overview
-This script is an attempt to create a standardised import function for the BUCANL lossless pipeline. It accepts raw data files and will preform all of the necessary steps to prepare the raw files for the [eeg_pipe_asr_amica pipeline](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home) (this pipeline). This script was designed to be very versatile for any level of automation and knowledge base of [batch context](https://git.sharcnet.ca/bucanl_eeglab_extensions/batch_context/wikis/home) configuration scripts.  
+This script is an attempt to create a standardized import function for the BUCANL lossless pipeline. It accepts raw data files and will preform all of the necessary steps to prepare the raw files for the [eeg_pipe_asr_amica pipeline](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home) (this pipeline). This script was designed to be very versatile for any level of automation and knowledge base of [batch context](https://git.sharcnet.ca/bucanl_eeglab_extensions/batch_context/wikis/home) configuration scripts.  
 
 Raw files can vary greatly depending on the modality used to collect the data, while init files going into the pipeline need to be prepared in a particular way for smooth processing during the initial stages and for ICA. This script currently can prepare data from two different styles:  
 
 **1. ESS Capsule**  
-To load a capsule make sure it it is at the level 1 stage, and load the study_description.xml file into the [run history batch file GUI](https://git.sharcnet.ca/bucanl_eeglab_extensions/batch_context/wikis/home) under the file upload section. The metadata stored in the capsule will be automatically accessed in the script and be used to find all the files the study contains.  Using the [file structure](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/directories) designed for this pipeline is best as the saved files will be directed into the *analysis/data/1_init* folder when they are complete.   
+To load a capsule make sure it it is at the level 1 stage, and load the study_description.xml file into the [run history batch file GUI](https://github.com/BUCANL/Batch-Context/wiki) under the file upload section. The metadata stored in the capsule will be automatically accessed in the script and be used to find all the files the study contains.  Using the [file structure](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki/Directories-and-Structure) designed for this pipeline is best as the saved files will be directed into the *analysis/data/1_init* folder when they are complete.   
 
 :so: We recommend storing the *Main_Study_Folder* inside of *analysis/data/0_raw*  making the study_description.xml available in *analysis/data/0_raw/Main_Study_Folder/level_1/study_description.xml* 
 
 :so: To find out more about ESS capsules go to the [Big EEG Consortium](http://www.bigeeg.org/).
 
 **2. Raw Files**  
-You can also load raw files  into the [run history batch file GUI]](https://git.sharcnet.ca/bucanl_eeglab_extensions/batch_context/wikis/home) file upload as normal. Using the [file structure](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/directories) for this pipeline is best as the saved files will be directed into the *analysis/data/1_init* folder when they are complete. This means uploading your raw files from the *analysis/data/0_raw* folder.
+You can also load raw files  into the [run history batch file GUI]](https://github.com/BUCANL/Batch-Context/wiki) file upload as normal. Using the [file structure](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki/Directories-and-Structure) for this pipeline is best as the saved files will be directed into the *analysis/data/1_init* folder when they are complete. This means uploading your raw files from the *analysis/data/0_raw* folder.
 
 :so: On a side note make sure your EEGLAB work space is set to the *eeglab_asr_amica* folder so that *analysis* is the first folder on your path.  
 
@@ -114,7 +122,7 @@ Use ```[oneloc],0```  or ``` [oneloc],1 ``` in the config replace_string. If you
 
 **locs_file_name**   
 This variable is a continuation of your **oneloc** answer above. ESS capsules use the built in metadata and the location file names will be found automatically. You will have to change this if you are using OTHER.
- * If you chose **oneloc 0**  ,  use a naming convention in the config such as ```'[batch_dfn,.,-1]_locs.elc'``` see [swap strings](https://git.sharcnet.ca/bucanl_eeglab_extensions/batch_context/wikis/script-files#swap-string) for more information, in order to collect the correct file for each subject.  
+ * If you chose **oneloc 0**  ,  use a naming convention in the config such as ```'[batch_dfn,.,-1]_locs.elc'``` see [swap strings](https://github.com/BUCANL/Batch-Context/wiki/Built%E2%80%90in-String-Swaps) for more information, in order to collect the correct file for each subject.  
 
  * If you chose **oneloc 1**  , write the path and file name of the montage file such as ```'analysis/support/misc/BioSemi_BUCANL_7Eyes.sfp'```.   This file will be used for all of the subjects.  
 
@@ -217,7 +225,7 @@ Adjust the matrix that is displayed at the bottom until you find the right fit a
 ***
 
 # Event and Marks Variables
-The pipeline proceeding this script needs to be contain specific events that indicate in-task time and out of task time. This is because ICA analysis is sensitive to messy task time that could contain movement or non-stationary so we only want to submit the essential data to ICA. To do this the out of task time is flagged using our Out/On/In events to [create removal marks](https://git.sharcnet.ca/bucanl_eeglab_extensions/vised_marks/wikis/marks). This system uses the [Vised Marks plugin](https://git.sharcnet.ca/bucanl_eeglab_extensions/vised_marks/wikis/home) to do the data flagging.
+The pipeline proceeding this script needs to be contain specific events that indicate in-task time and out of task time. This is because ICA analysis is sensitive to messy task time that could contain movement or non-stationary so we only want to submit the essential data to ICA. To do this the out of task time is flagged using our Out/On/In events to [create removal marks](https://github.com/BUCANL/Vised-Marks/wiki/Marks-Design). This system uses the [Vised Marks plugin](https://github.com/BUCANL/Vised-Marks/wiki) to do the data flagging.
 
 :so: If you are building your own ESS capsule or you are lucky these events can be built into the capsule already. Use the HED tags:
  * Custom/Marks/RecStart
@@ -241,7 +249,7 @@ If you do not have a prebuilt ESS and you do not fill out the config file you wi
 Depending on which method you are using simply type in the event numbers separated by spaces. For example ```22 33```. If your study does not contain events that suit either of these methods you can manually add *Recording Start* and *Recording Stop* marks. To do this select the *Manual Mode* checkbox.
 ![events](/uploads/38fbc765ee402361dffbc6e0f34c0795/events.png)
 
-If you selected *Manual Mode* then this little GUI will pop up. This GUI simply warns you that you are entering the [Vised-Marks editor](https://git.sharcnet.ca/bucanl_eeglab_extensions/vised_marks/wikis/manual-vised-edit) and that any annotations you add here will be added to the [marks structure](https://git.sharcnet.ca/bucanl_eeglab_extensions/vised_marks/wikis/marks) permanently. The two commands you will be using are:
+If you selected *Manual Mode* then this little GUI will pop up. This GUI simply warns you that you are entering the [Vised-Marks editor](https://github.com/BUCANL/Vised-Marks/wiki/Configuration) and that any annotations you add here will be added to the [marks structure](https://github.com/BUCANL/Vised-Marks/wiki/Marks-Design) permanently. The two commands you will be using are:
 * ```a``` to drop a RecStart event at your cursor  
 * ```b``` to drop a RecStop event at your cursor  
 
@@ -263,4 +271,4 @@ ESS capsule references on this page are to the *RSVP Target Detection* study fou
 
 *** 
 
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
