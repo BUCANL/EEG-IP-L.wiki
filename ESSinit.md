@@ -143,7 +143,7 @@ The new name of the file once the script is config. Use batch string swaps when 
 
 ***
 
-# Merging  Variables
+# Merging Variables
 In order for you to merge files they will need to have the same number of channels and the same sampling rate. After you choose the number of files and which ones they are, this script will check for file consistency. If one or more files have a different number of channels or srate you will receive a **pop-up** to notify you that the files are being edited.  If you do not want to make these changes then click cancel to about the script, readjust your configuration so that it does not include any of the atypical files.
 
 :warning: For channels, all the files will be reduced to have the same number of channels. For example if one file has 128, while the others have 135, each of the 135 files will have there last 7 channels removed. This is common for systems like the Biosemi, depending on weather the session used the EXG eye channels. You will still have the opportunity to adjust your channels further using your location file or the ```remChans``` variable.
