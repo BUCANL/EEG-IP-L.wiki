@@ -1,5 +1,3 @@
-# Pipeline Cluster Configuration
-
 Below are various configuration options that may require customization if a study is particularly long or complex. Please note that **significant** empirical study was done to optimize the run time and memory allocations of all of the pipeline processes. As such, modifications to these parameters may dramatically increase queuing time.
 
 Note that some options have been left out as their modification is too complex or integral to the pipeline and as such cannot be changed. If you still wish to change an option not found on this page please either [contact](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/contributing#contacting-us) us or file an [issue](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/issues).
@@ -40,4 +38,4 @@ For some jobs the number of processors can be increased. Do not do this for any 
 
 *** 
 
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
