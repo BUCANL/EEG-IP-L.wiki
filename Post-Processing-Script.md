@@ -1,9 +1,18 @@
-[[_TOC_]]
+**Table of Contents**
+
+- [Diagnostics](#diagnostics)
+- [Data Quality](#data-quality)
+- [Channel Flags](#channel-flags)
+- [Time Flags](#time-flags)
+- [Component Classification](#component-classification)
+- [Creating Your Own Plotting Functions](#creating-your-own-plotting-functions)
+- [Additional Scripts](#additional-scripts)
+- [Rebuild](#rebuild)
 
 # Diagnostics
 Throughout the pipeline the scripts make many decisions that result in marks on both channels and time segments. The criteria for these decisions are laid out in the configuration files, and the results and the intermediate stages are saved in the EEG structure. These matrices can be easily access and plotted to get a visual representation of what is happening behind the scenes.
 
-To visualise some of the choices that were made in the pipeline either create your own plotting functions, or try running the diagnostics script. To learn more about how data structures and calculations see the end of this section.
+To visualize some of the choices that were made in the pipeline either create your own plotting functions, or try running the diagnostics script. To learn more about how data structures and calculations see the end of this section.
 
 **Using the Diagnostics Script**  
 Open up a EEG dataset that has complete the dipfit stage of the pipeline to get all of the available figures. Most typically these will have the ending *_dip.set.* Make sure that the diagnostics.m file is on the MATLAB path. Call the diagnostics function in the MATLAB editor:
@@ -28,8 +37,6 @@ Figures will be generated and you can browse them as you would like. The figures
 # Data Quality  
 **Single**
 
- ***
-
 The first plot is a general overview of how much good data has been found in your data set. If the % of time and the % of channels removed from your data is very high you might want to reconsider your experiment modality. From the figure below:
 
 ![diag4](/uploads/0264d39ab0337a36484d1867fd9bb4bf/diag4.png)
@@ -38,18 +45,17 @@ Looking into this example further you can see from the editor printout that ther
  * 41 bad channels out of 135  
  * ~21% of data time flagged as bad  
 
-The designation of *Bad* is based off a few simple calculations based on parameters in the configuration files. We will look at these calculations  in more detail below, and go through which configs parameters change each of the criteria.
+The designation of *bad* is based off a few simple calculations based on parameters in the configuration files. We will look at these calculations  in more detail below, and go through which config parameters change each of the criteria.
 
 ![diag7](/uploads/dc996102b39d4da75a173af582a53db6/diag7.png)
 
-*As a side Note is is possible but not likely for a channel to be flagged for more than one of these classifications. This would mean diagnostics will find high numbers of bad channels but a lower number of removals. Make sure you look at the printout in the editor.*    
+*As a side note is is possible but not likely for a channel to be flagged for more than one of these classifications. This would mean diagnostics will find high numbers of bad channels but a lower number of removals. Make sure you look at the printout in the editor.*    
 
+***
 
 **Study**
 
- ***
-
-The study option will present something very similar to these pie graphs but it will be in a stack bar graph, and be done for all of the data sets loaded. Going up the y axis is the subject number, and the x axis is the percentage of channels or time. 
+The study option will present something very similar to these pie graphs but it will be in a stack bar graph, and will be done for all of the data sets loaded. Going up the y axis is the subject number, and the x axis is the percentage of channels or time. 
 
 ![diagstudy1](/uploads/7921b4aa633da05254dde8e6de782628/diagstudy1.png)
 
@@ -66,7 +72,7 @@ Diagnostics will present the data for the Standard Deviation and the Low correla
 The figures below are separated into 3 sub figures to show how the calculations are done.
 For example lets review the Standard deviation plot (Figure: 4) subplots from left to right.  
  * Sub Figure 1   
-This figure is the raw standard deviation values for each channels for every epoch of time. The colour represents the magnitude of the standard deviation there is for each of these epochs. In this particular case the dark red colour means there is a high deviation and the blue means lower, but the exact colouring will depend on your Matlab plot settings.
+This figure is the raw standard deviation values for each channel for every epoch of time. The colour represents the magnitude of the standard deviation for each epoch. In this particular case the dark red colour means there is a high deviation and the blue means lower, but the exact colouring will depend on your Matlab plot settings.
  * Sub Figure 2  
 This plot expands on the values from the first sub figure. In this plot only the very highest values that pass the channel **z** criteria are selected and plotted as a 1. In this particular case blue means that the designated epoch was not over the specified z criteria. You can adjust the z criteria of the flagging by adjusting variables:  
   * ```[sd_chan_z] ``` for standard deviation. Default is 2.326 deviations, a higher number will produce less marks, lower will flag more.  
@@ -244,7 +250,7 @@ The rest of this wiki is in production.
  ***  
 
 # Fin Script QA
- * Data Visualisation
+ * Data Visualization
  * Component Selection
 
 # Additional Scripts 
@@ -258,11 +264,11 @@ Due to the nature of the pipeline being lossless we have created a script that e
  * Highpass filter
  * Optional ASR pass
 These pieces can be saved when the pipeline is run so that stats can be preformed on the residuals that are removed. 
-These pieces can also be added back to the data if a pipeline user wants to see how the percent change of the data. Dues to rounding errors there data is not  exactly the same as it was but is usually has greater than 99% accuracy. 
+These pieces can also be added back to the data if a pipeline user wants to see how the percent change of the data. Due to rounding errors the data is not exactly the same as it was but usually has greater than 99% accuracy. 
 
 
 
 
 *** 
 
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
