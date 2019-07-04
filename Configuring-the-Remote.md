@@ -1,4 +1,3 @@
-# Configuring the Remote
 The pipeline is designed to be used to defer computation to clusters of computers. We therefore need to have synchronous copies of all files both locally and on the remote cluster.
 
 ## Remote requirements
@@ -24,12 +23,12 @@ chmod +x ./setup-remote.sh
 ./setup-remote.sh
 ```
 
-Note: At this point `./setup-remote.sh` will run various tests and scripts to install the proper octave packages and compile amica. Both Octave and Amica frequently need environment variables to be set in order to properly compile and run. 
+Note: At this point `./setup-remote.sh` will run various tests and scripts to install the proper octave packages and compile Amica. Both Octave and Amica frequently need environment variables to be set in order to properly compile and run. 
 
 
 Eventually, you will receive the following message for both Octave and Amica:
 ```
-Prompt:We need to load session environment variables for amica
+Prompt:We need to load session environment variables for Amica
 Prompt:Select a file containing environment variables
 Note:You may need to select a different version based on your scheduler
 File name: [../derivatives/lossless/code/config/amica.sesinit]:
@@ -48,5 +47,5 @@ To recompile a pipeline dependency, remove the respective `.lock` file  specifie
 ## Practice Data Files
 Sample data and information for your first test runs can be found [here](sample-data).
 
-[ :arrow_right: **Next Step**](running-your-first-job)
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :arrow_right: **Next Step**](Running-Your-First-Job)
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
