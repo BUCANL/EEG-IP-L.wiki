@@ -9,7 +9,7 @@
 - [Event and Marks Variables](#event-and-marks-variables)
 
 # Overview
-This script is an attempt to create a standardized import function for the BUCANL lossless pipeline. It accepts raw data files and will preform all of the necessary steps to prepare the raw files for the [eeg_pipe_asr_amica pipeline](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home) (this pipeline). This script was designed to be very versatile for any level of automation and knowledge base of [batch context](https://git.sharcnet.ca/bucanl_eeglab_extensions/batch_context/wikis/home) configuration scripts.  
+This script is an attempt to create a standardized import function for the BUCANL lossless pipeline. It accepts raw data files and will preform all of the necessary steps to prepare the raw files for the [eeg_pipe_asr_amica pipeline](https://github.com/BUCANL/BIDS-Lossless-EEG) (this pipeline). This script was designed to be very versatile for any level of automation and knowledge base of [batch context](https://github.com/BUCANL/Batch-Context) configuration scripts.  
 
 Raw files can vary greatly depending on the modality used to collect the data, while init files going into the pipeline need to be prepared in a particular way for smooth processing during the initial stages and for ICA. This script currently can prepare data from two different styles:  
 
@@ -21,7 +21,7 @@ To load a capsule make sure it it is at the level 1 stage, and load the study_de
 :so: To find out more about ESS capsules go to the [Big EEG Consortium](http://www.bigeeg.org/).
 
 **2. Raw Files**  
-You can also load raw files  into the [run history batch file GUI]](https://github.com/BUCANL/Batch-Context/wiki) file upload as normal. Using the [file structure](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki/Directories-and-Structure) for this pipeline is best as the saved files will be directed into the *analysis/data/1_init* folder when they are complete. This means uploading your raw files from the *analysis/data/0_raw* folder.
+You can also load raw files  into the [run history batch file GUI](https://github.com/BUCANL/Batch-Context/wiki) file upload as normal. Using the [file structure](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki/Directories-and-Structure) for this pipeline is best as the saved files will be directed into the *analysis/data/1_init* folder when they are complete. This means uploading your raw files from the *analysis/data/0_raw* folder.
 
 :so: On a side note make sure your EEGLAB work space is set to the *eeglab_asr_amica* folder so that *analysis* is the first folder on your path.  
 
@@ -84,7 +84,7 @@ The table below indicates with an **x** the methods in which you can describe ea
 | Inevents       |         |    x   |    x   |    x   |    x   | Events that represent HED tag 'Custom/Marks/InEvent'                            |
 | filerename       |         |    x   |       |    x   |       | Name of the saved file,  using string swaps                           |
 
-:so: Filling in the config file is a great way to standardise the init stage, but using the manual option becomes much more advantageous for variables that changes between subjects. For example if a couple of your files need merges but the other ones do not. Simply leave the ```merges``` and ```mergefiles``` fields empty. This will prompt your for each file so that you can adjust it as you need.
+:so: Filling in the config file is a great way to standardize the init stage, but using the manual option becomes much more advantageous for variables that changes between subjects. For example if a couple of your files need merges but the other ones do not. Simply leave the ```merges``` and ```mergefiles``` fields empty. This will prompt your for each file so that you can adjust it as you need.
 
 # Loading Variables
 This next section contains a short description on each of the variables and examples of what you might want to put in the config. If you are using the configs that come with this git project, you will have 2 templates one for ESS and one for OTHER. 
@@ -183,7 +183,7 @@ Prompts a GUI where the user can see the old event names listed in a text editor
 
 **3. Config File Reference**  
 If you would like to use the config to help rename your events you need to place the name of a event renaming file that matches the a specific design.
-Use  something like ```[erename],'Eyes_Erename.txt'``` in the config, and make sure your file is on the matlab path. :so: Store it in the *analysis/support/misc* folder so its on the path and you can use it later for reference.  
+Use  something like ```[erename],'Eyes_Erename.txt'``` in the config, and make sure your file is on the Matlab path. :so: Store it in the *analysis/support/misc* folder so its on the path and you can use it later for reference.  
 
 The event renaming reference file should look like this:  
 :warning:  Note there are only 3 columns! The first number in each row is my text editor displaying the line number!   
@@ -205,7 +205,7 @@ The next example has a range of codes for each image for example *house_up* is c
 # Warping Variables
 
 **remChans**  
-The indecies listed will be set as *not EEG data* and placed in the *EEG.chaninfo.nodatchans* rather than *EEG.chanlocs* when the location file is loaded. ESS capsules denote this information by specifying the channel *Type* as *FID* and will automatically use these when warping , but if you are using config you will have to specify these. For example our lab uses the first three channel locations as the LPA, NZ and RPA fiducials, and the CMS and DRL are near the end. Using```[remChans],[1 2 3 132 133]```will properly load these.
+The indices listed will be set as *not EEG data* and placed in the *EEG.chaninfo.nodatchans* rather than *EEG.chanlocs* when the location file is loaded. ESS capsules denote this information by specifying the channel *Type* as *FID* and will automatically use these when warping , but if you are using config you will have to specify these. For example our lab uses the first three channel locations as the LPA, NZ and RPA fiducials, and the CMS and DRL are near the end. Using```[remChans],[1 2 3 132 133]```will properly load these.
 
 ***
 
@@ -215,7 +215,7 @@ The reference location file is the montage that you want to warp your channel lo
 *** 
 
 **tMatrix**  
-Warping  and transforming, ensures that the location file that you loaded aligns with the standard MNI head model that is used later on in the pipeline for referencing. Both ESS capsules and OTHER sets need to provide this information through the config or through the interactive GUI. Essentially the pipeline needs a transformation matrix of 9 values to expand,translate and rotate in each dimension to get your locations to our positions. If you are using a standard transformation matrix for all of your subjects you can place the matrix in the config, for example ```[tMatrix],[ 0 , -23 , -50 , 0 , 0 , -240.3 , 1100 , 1100 , 1100 ] ```. If you you would like to do exact transformations for each file you will have to go through the GUIs. The first GUI allows you to input a file specific transformation matrix for that subject if you know it. If you do not know what it is yet, then click the manual checkbox to open the EEGLAB co-register GUI.
+Warping  and transforming, ensures that the location file that you loaded aligns with the standard MNI head model that is used later on in the pipeline for referencing. Both ESS capsules and OTHER sets need to provide this information through the config or through the interactive GUI. Essentially the pipeline needs a transformation matrix of 9 values to expand, translate and rotate in each dimension to get your locations to our positions. If you are using a standard transformation matrix for all of your subjects you can place the matrix in the config, for example ```[tMatrix],[ 0 , -23 , -50 , 0 , 0 , -240.3 , 1100 , 1100 , 1100 ] ```. If you you would like to do exact transformations for each file you will have to go through the GUIs. The first GUI allows you to input a file specific transformation matrix for that subject if you know it. If you do not know what it is yet, then click the manual checkbox to open the EEGLAB co-register GUI.
 ![warp](/uploads/3ab26d4bbfe41c2f08b0f6100f2846f2/warp.png)
 Adjust the matrix that is displayed at the bottom until you find the right fit and press  ```[ OK ]```.  
 
@@ -225,7 +225,7 @@ Adjust the matrix that is displayed at the bottom until you find the right fit a
 ***
 
 # Event and Marks Variables
-The pipeline proceeding this script needs to be contain specific events that indicate in-task time and out of task time. This is because ICA analysis is sensitive to messy task time that could contain movement or non-stationary so we only want to submit the essential data to ICA. To do this the out of task time is flagged using our Out/On/In events to [create removal marks](https://github.com/BUCANL/Vised-Marks/wiki/Marks-Design). This system uses the [Vised Marks plugin](https://github.com/BUCANL/Vised-Marks/wiki) to do the data flagging.
+The pipeline proceeding this script needs to be contain specific events that indicate in-task time and out of task time. This is because ICA analysis is sensitive to messy task time that could contain movement or non-stationary so we only want to submit the essential data to ICA. To do this the out of task time is flagged using our Out/On/In events to [create removal marks](https://github.com/BUCANL/Vised-Marks/wiki/Marks-Design). This system uses the [Vised Marks plugin](https://github.com/BUCANL/Vised-Marks) to do the data flagging.
 
 :so: If you are building your own ESS capsule or you are lucky these events can be built into the capsule already. Use the HED tags:
  * Custom/Marks/RecStart
@@ -235,7 +235,7 @@ The pipeline proceeding this script needs to be contain specific events that ind
 These tags will be identified and used as your On/Off/In events respectively.
 
 **Onevents/Offevents/Inevents**    
-To tell the script where to flag, you need to give it Onevents and Offevents **OR** Inevents.  Using this information **New**, **Standardised** events will be created and placed at the same latency as your other marks.
+To tell the script where to flag, you need to give it Onevents and Offevents **OR** Inevents.  Using this information **New**, **Standardized** events will be created and placed at the same latency as your other marks.
 
 * **In events** are events that need to be surrounded within In task time. Any time that is not within 3 sec of an Inevent is considered out of task. This is ideal for studies with many repeated tasks that are within a few seconds of each other.   
  * Config Example: A Go/NoGo task with 1 as Go and 2 as NoGo with one or the other every 2 seconds. This task has many short breaks between the sessions. Inevents would be ideal as you could specify ```[Inevent], 1 2```and that would ensure that all of the Go and NoGo tasks are included for ICA, while the breaks and lead up times would be removed.     
