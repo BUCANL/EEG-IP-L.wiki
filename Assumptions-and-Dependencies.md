@@ -1,4 +1,3 @@
-# Assumptions and Dependencies
 The Lossless Pipeline as well as this tutorial have several dependencies and assumptions that will be listed below. Alternatives are of course possible, and feel free to [contact](contributing) us with any issues regarding the below lists.
 
 **Lossless Pipeline Dependencies:**
@@ -14,6 +13,6 @@ The Lossless Pipeline as well as this tutorial have several dependencies and ass
 * Familiarity with the [BIDS](http://bids.neuroimaging.io/) format
 
 ***
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
 
 [ :arrow_right: **Next Stage**](install-download)
