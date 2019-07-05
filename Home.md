@@ -1,6 +1,6 @@
 # The Lossless Pipeline
 
-**Please note that the Wiki is currently under construction. For any questions please [contact](contributing) us.**
+**Please note that the Wiki is currently under construction. For any questions please [contact](contacting-us) us.**
 
 This repository consists of the [**BIDS**](http://bids.neuroimaging.io/) Lossless EEG pipeline package that contains everything you need to get started processing large scale EEG data.  
 
@@ -27,34 +27,34 @@ EEG = eeg_checkset(EEG);
 **The Face13 Tutorial**
 * **Source to raw:** EEG init and BIDS-ifying
     * [Assumptions and Dependencies](Assumptions-and-Dependencies) 
-    * [Downloading the Sample](install-download)
-    * [Init Scripts](init-scripts)
+    * [Downloading the Sample](Downloading)
+    * [Init Scripts](initialization-scripts)
     * [BIDS-ifying](bidsifying)
     * [Staging](staging)
 * **Raw to lossless:** Running the pipeline
     * [Opening EEGLAB](opening-eeglab)
     * [Setup Context Config](Context-Config)
-    * [Configuring the Remote](configuring-remote)
+    * [Configuring the Remote](configuring-the-remote)
     * [Running Your First Job](running-your-first-job)
 * **Lossless to QC:** Quality control and more!
     * [QC Init](qc-init)
-    * [QC Procedure](qc-main)
+    * [QC Procedure](qaulity-control-procedure)
     * [Diagnostics - UNDER CONSTRUCTION](postprocessingscript)
 
 
 
 **Lossless Pipeline**
 * [Updates via Git](updates-and-git-version-control)
-* [Directories and Structure](directories)
+* [Directories and Structure](directories-and-structure)
 * [Pipeline Scripts](pipeline-scripts)
-* [Tuning Cluster Configs](tuning-pipeline-configs)
+* [Tuning Cluster Configs](pipeline-cluster-configs)
 
 **External References and Legacy Help**  
 * [BIDS Format](http://bids.neuroimaging.io/)
 * [AMICA](https://sccn.ucsd.edu/~jason/amica_web.html)
 * [ICLabel](https://labeling.ucsd.edu/tutorial)
 * [EEGLAB](https://sccn.ucsd.edu/eeglab/index.php)
-* [Contact us](contributing)
+* [Contact us](contacting-us)
 * [ESS and Raw File Initialization](essinit)
 
 [ :arrow_up: Top of Page](home)  
