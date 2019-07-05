@@ -33,13 +33,13 @@ EEG = eeg_checkset(EEG);
     * [Staging](staging)
 * **Raw to lossless:** Running the pipeline
     * [Opening EEGLAB](opening-eeglab)
-    * [Setup Context Config](Context-Config)
+    * [Setup Context Config](Context-Configuration)
     * [Configuring the Remote](configuring-the-remote)
     * [Running Your First Job](running-your-first-job)
 * **Lossless to QC:** Quality control and more!
     * [QC Init](qc-init)
-    * [QC Procedure](qaulity-control-procedure)
-    * [Diagnostics - UNDER CONSTRUCTION](postprocessingscript)
+    * [QC Procedure](quality-control-procedure)
+    * [Diagnostics - UNDER CONSTRUCTION](post-processing-script)
 
 
 
@@ -47,7 +47,7 @@ EEG = eeg_checkset(EEG);
 * [Updates via Git](updates-and-git-version-control)
 * [Directories and Structure](directories-and-structure)
 * [Pipeline Scripts](pipeline-scripts)
-* [Tuning Cluster Configs](pipeline-cluster-configs)
+* [Tuning Cluster Configs](pipeline-cluster-configuration)
 
 **External References and Legacy Help**  
 * [BIDS Format](http://bids.neuroimaging.io/)
