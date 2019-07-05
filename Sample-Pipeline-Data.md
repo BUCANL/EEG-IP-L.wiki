@@ -4,6 +4,6 @@ There are ten practice data files that can be downloaded from the following Glob
 
 Note that these files are already in a format accepted by EEGLAB. 
 
-Original data will most likely need to be formatted and transformed with [init scripts](init-scripts). Though it is not possible to generalize to all cases, examples and templates can be found [here](init-scripts).
+Original data will most likely need to be formatted and transformed with [init scripts](initilization-scripts). Though it is not possible to generalize to all cases, examples and templates can be found [here](initilization-scripts).
 
 [ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
