@@ -1,10 +1,4 @@
-If you have any questions or concerns about this project please do not hesitate to contact either of the individuals below:
-
-**James Desjardins**   
-High Performance Computing Consultant  
-SHARCNET, Compute/Calcul Ontario  
-Brock University  
-james.desjardins@computeontario.ca  
+If you have any questions or concerns about this project please do not hesitate to contact the individual below:
 
 **Tyler K. Collins**  
 Research Assistant  
