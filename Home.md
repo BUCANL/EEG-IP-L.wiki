@@ -37,7 +37,7 @@ EEG = eeg_checkset(EEG);
     * [Configuring the Remote](configuring-the-remote)
     * [Running Your First Job](running-your-first-job)
 * **Lossless to QC:** Quality control and more!
-    * [QC Init](qc-init)
+    * [QC Init](quality-control-initialization)
     * [QC Procedure](quality-control-procedure)
     * [Diagnostics - UNDER CONSTRUCTION](post-processing-script)
 
