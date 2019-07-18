@@ -15,4 +15,4 @@ The Lossless Pipeline as well as this tutorial have several dependencies and ass
 ***
 [ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
 
-[ :arrow_right: **Next Stage**](install-download)
+[ :arrow_right: **Next Stage**](downloading)
