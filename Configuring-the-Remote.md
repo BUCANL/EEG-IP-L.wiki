@@ -10,7 +10,7 @@ If these requirements are not met, the pipeline's setup script will return an ap
 ## Installation
 To synchronize your data/pipeline project directory with the remote cluster, use `scp` or another method supported by your remote cluster administrators. Secure copy (`scp`) will copy all files over the existing files and therefore wastes time transferring files that already exist on the remote. Systems that support `scp`/`ssh` usually will support `rsync` as well. This command only sends the differences between your files and the remote files speeding up your transfer. You may also use a visual diff program like `meld` over `sshfs` which is a "secure shell file system." For Windows a suitable program for `scp` is [MobaXterm](http://mobaxterm.mobatek.net/). For Unix/Linux & MacOS users you will already have `scp` and you likely will also have `rsync`.
 
-Note that using `scp` and its equivalents on the root bids directory will also copy your data to the remote if you have followed the BIDS standard. Sample data may be found at the bottom of the page to prepare for running your first job.
+Note that using `scp` and its equivalents on the root bids directory will also copy your data to the remote if you have followed the BIDS standard.
 
 **Setup Script**
 
@@ -44,8 +44,6 @@ If somehow the `setup-remote.sh` script has failed halfway through, mechanisms a
 
 To recompile a pipeline dependency, remove the respective `.lock` file  specified by the script located in `derivatives/lossless/code/misc/locks/`  and run `setup-remote.sh` again.
 
-## Practice Data Files
-Sample data and information for your first test runs can be found [here](sample-data).
 
 [ :arrow_right: **Next Step**](Running-Your-First-Job)
 [ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
