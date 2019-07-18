@@ -1,4 +1,4 @@
-The Lossless Pipeline as well as this tutorial have several dependencies and assumptions that will be listed below. Alternatives are of course possible, and feel free to [contact](contributing) us with any issues regarding the below lists.
+The Lossless Pipeline as well as this tutorial have several dependencies and assumptions that will be listed below. Alternatives are of course possible, and feel free to [contact](contacting-us) us with any issues regarding the below lists.
 
 **Lossless Pipeline Dependencies:**
 * MATLAB 2015b or equivalent license
