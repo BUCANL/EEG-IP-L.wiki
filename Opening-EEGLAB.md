@@ -1,4 +1,4 @@
-Open Matlab and change your current folder to your project root directory by clicking on the folder you wish to change to. Your Matlab window should look similar to this:
+Open MATLAB and change your current folder to your project root directory by clicking on the folder you wish to change to. Your MATLAB window should look similar to this:
 
 ![fig1](/uploads/9ad56b5247c7921ab05ea7eaf82a26dc/fig1.png)
 
