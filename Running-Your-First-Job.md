@@ -17,11 +17,11 @@ For a job we must specify the following five things:
 Instructions on how to complete each step in order and brief explanations are found below.
 
 # 1. Context Configuration
-As specified in the context [tutorial](configuring-context-config) page, this config specifies personal and cluster information.
+As specified in the context [tutorial](context-configuration) page, this config specifies personal and cluster information.
 
 *If the area contains the correct information already, proceed to the following section.*
 
-Begin by clicking the **Load context configuration** button on the GUI. You should be presented with a file chooser. Either navigate to your personally saved configuration or navigate to `derivatives/lossless/code/config` and select `contextconfig.cfg`. This will load some default options assuming the graham cluster's specifications. From this point you will need to modify the options as they only contain sample paths. For an in depth explanation of what needs to be modified, see the [tutorial](configuring-context-config).
+Begin by clicking the **Load context configuration** button on the GUI. You should be presented with a file chooser. Either navigate to your personally saved configuration or navigate to `derivatives/lossless/code/config` and select `contextconfig.cfg`. This will load some default options assuming the graham cluster's specifications. From this point you will need to modify the options as they only contain sample paths. For an in depth explanation of what needs to be modified, see the [tutorial](context-configuration).
 
 # 2. Batch Configuration
 The next step is to load the configuration files that specify how the scripts will interact with the cluster and its scheduler. First, click **Load batch config**. A small GUI should be presented. Click **Batch configuration file** to open a file chooser. Either navigate to your own personalized configuration files, or navigate to `derivatives/lossless/code/config/remote-sbatch/`. Select all files beginning with the **c** prefix and press **open**. Selection of multiple files can typically be done by holding down the ctrl key. The lower text area of the small GUI should now have entries in it corresponding to the selected filed. Press **ok** to load these configurations into Matlab.
@@ -30,7 +30,7 @@ The batch configuration area should now be filled with text.
 
 **NOTE:** Users will **need** to modify the 'submit_options' field. Instead of  `--account=def-bucanl`, it should be updated to be `--account=groupname` for **all** batch configurations, where `groupname` is the name of the desired group. Alternatively, this field may be left empty if the user submitting the job(s) is only a member of one group. In this case, the user's default group will be used.
 
-**NOTE:** These configurations assume your testing session is of average length. Increasing various parameters can cause a **major** increase in queue time. See the batch configuration [page](tuning-pipeline-configs) on how to customize memory and time parameters safely.
+**NOTE:** These configurations assume your testing session is of average length. Increasing various parameters can cause a **major** increase in queue time. See the batch configuration [page](https://github.com/BUCANL/Batch-Context/wiki/Batch-Configuration-Files) on how to customize memory and time parameters safely.
 
 # 3. History and script files
 These files specify what the pipeline actually does and how to accomplish it. For an in depth breakdown of what each section of the pipeline does, see [here](pipeline-scripts).
