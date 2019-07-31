@@ -33,5 +33,5 @@ Press "Save as" and save the new context configuration as something distinct to 
 By saving this file, you may load it directly in the future without having to customize from the default settings again.
 
 *** 
-[ :arrow_right: **Next Step**](configuring-remote)
+[ :arrow_right: **Next Step**](configuring-the-remote)
 [ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
