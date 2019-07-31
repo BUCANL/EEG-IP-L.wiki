@@ -159,7 +159,7 @@ The study option will present something very similar to the pie graph but is rep
 # Creating your own plotting functions
 In order to create your own diagnostics tool you should make sure you are familiar with:
  * The above content
- * [Marks](https://github.com/BUCANL/Vised-Marks/wiki)structure and creating by script.
+ * [Marks](https://github.com/BUCANL/Vised-Marks/wiki) structure and creating by script.
  * [Context Configuration Files](https://github.com/BUCANL/Batch-Context/wiki/Context-Configuration-Files)
  * [Batch Configuration Files](https://github.com/BUCANL/Batch-Context/wiki/Batch-Configuration-Files)
 
