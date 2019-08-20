@@ -1,10 +1,10 @@
 # Updating
-If you **started your project** from [our remote](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg), updating your project from git is easy.
+If you **started your project** from [our remote](https://github.com/BUCANL/BIDS-Lossless-EEG), updating your project from git is easy.
 
 Do the following:
 ```
 cd /path/to/your/project/dir
-git pull origin master
+git pull
 git submodule update --recursive
 ```
 You will need to do this on **both** your local machine **and** any remote servers.
@@ -21,4 +21,4 @@ No worries either way, just checkout the correct version of the submodules with:
 git submodule update --init --recursive
 ```
 
-[ :house: **Return to Main Page**](https://git.sharcnet.ca/bucanl_pipelines/bids_lossless_eeg/wikis/home)
+[ :house: **Return to Main Page**](home)
