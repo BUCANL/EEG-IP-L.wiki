@@ -1,5 +1,4 @@
-The pipeline will add channel, component and time marks to your data.
-
+The pipeline will add channel, component, and time marks to your data.
 ## Channel Pipeline Labels 
 
 | Label | Description |
