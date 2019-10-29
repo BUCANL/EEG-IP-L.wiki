@@ -1,21 +1,3 @@
-Using the pipeline requires [Batch Context](https://github.com/BUCANL/Batch-Context). This plugin combines the use of user configuration and job configuration settings. You will see there are four options under **File > Batch** in your EEGLAB window that are pertinent to Batch Context plugin. You can learn more about the different interfaces of Batch Context [here](https://github.com/BUCANL/Batch-Context/wiki).
-
-The remainder of this page describes the minimum changes that need to be made to the default configuration files provided upon installation of the pipeline. For documentation of Batch Context, see the respective [wiki](https://github.com/BUCANL/Batch-Context/wiki).
-
-# Minimum Required Changes
-
-For our purposes we will only discuss the changes from the provided configuration file required.
-
-Begin by navigating to **File > Batch > Context configuration**.
-
-Next click the "Load context config" button. Navigate the file chooser from your project folder to `derivatives/lossless/code/config` and select the `contextconfig.cfg` file.
-
-You should now be presented with the following screen:
-
-![context_config_window](/uploads/926c9a3305927a9cbe194bff0d60bc2d/context_config_window.png)
-
-Pressing "Refresh" in the Context configuration will also load your system commands if desired.
-
 The following list details the minimum options that should be changed to your respective cluster's information and updated inside of the context configuration menu.
 
 * **remote_user_name** -  Username on the cluster.
@@ -28,10 +10,6 @@ The following list details the minimum options that should be changed to your re
 
 * **remote_dependency** - This field should be equal to the value of remote_project_work followed by `derivatives/lossless/code/dependencies`.
 
-Press "Save as" and save the new context configuration as something distinct to use later in your  `derivatives/lossless/code/config` directory.
-
-By saving this file, you may load it directly in the future without having to customize from the default settings again.
-
 *** 
-[ :arrow_right: **Next Step**](configuring-the-remote)
+
 [ :house: **Return to Main Page**](https://github.com/BUCANL/BIDS-Lossless-EEG/wiki)
