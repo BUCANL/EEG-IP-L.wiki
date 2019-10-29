@@ -1,5 +1,4 @@
-The pipeline will add channel, component, and time marks to your data.
-## Channel Pipeline Labels 
+# Channel Pipeline Labels 
 
 | Label | Description |
 | ------ | --------------- |
@@ -9,9 +8,7 @@ The pipeline will add channel, component, and time marks to your data.
 | bridge | Pipeline decision flag indicating that channels were outliers in terms of having high and invariant correlation coefficients to spatially neighbouring channels. |
 | rank | Pipeline decision identifying the channel that has the least amount of unique information (highest average correlation coefficient to spatially neighbouring channels) to be ignored by the independent component analysis to account for the rank deficiency of the average referenced data. |
 
-***
-
-## Component Pipeline Labels
+# Component Pipeline Labels
 
 | Label | Description |
 | ------ | -----------------|
@@ -26,9 +23,7 @@ The pipeline will add channel, component, and time marks to your data.
 | other | ICLabel 0.3 Mark indicating that the component could not be confidently classified within any other ICLabel classification. |
 | ambiguous | QC procedure rater markup indicating that the component is difficult to classify as either artefact or not. |
 
-***
-
-## Time Pipeline Labels
+# Time Pipeline Labels
 
 | Label | Description |
 | -------- | ----------------|
