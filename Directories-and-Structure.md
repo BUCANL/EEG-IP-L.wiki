@@ -1,4 +1,4 @@
-## derivatives/BIDS-Lossless-EEG
+# derivatives/BIDS-Lossless-EEG
 |**Directory**|**Explanation**|
 |-------------|-------------|
 |code|Contains all necessary scripts and configuration files required to run the *lossless pipeline*. See section following the log section.|
@@ -14,7 +14,7 @@ Log is automatically populated with scripts when you execute the pipeline. Folde
 
 **Note:** When debugging errors, this is the most important folder as you can see what is happening by using these four files.  
 
-## derivatives/BIDS-Lossless-EEG/code
+# derivatives/BIDS-Lossless-EEG/code
 This folder contains the body of the pipeline and houses all scripts and configurations.
 
 |**Directory**|**Explanation**|
