@@ -11,9 +11,9 @@ This section is designed to outline the key procedures of each of the pipeline s
 # Scalpart (s01)
  This script features the main preprocessing and cleaning of the data before the ICA process begin. Data is flagged for high standard deveiavtion
  by channel to remove comically bad channels. The data is then rereferenced to the average site, and high/low pass filtered.
- Channel neighbor correlations are then calculated to find odd channels and bridged channels. The outermost channel is also flagged to reduce the rank of the data.
- After another rereference channel correlations are calculated by time epoch and flagged. The file is saved containing the, marks structure, then saved again 
- with all of the mentioned flags puregd from the data in order to prime it for ICA.
+ Channel neighbor correlations are then calculated to find odd channels and bridged channels. The most redundant channel is also flagged to reduce the rank of the data.
+ After another rereference, channel correlations are calculated by time and flagged. The file is then saved containing the marks structure, then saved again 
+ with all of the mentioned flags purged from the data in order to prime it for ICA.
 
 | Variable            | Default in Config File                           | Description |
 |--------------------|--------------------------------------------------|-------------|
