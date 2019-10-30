@@ -9,20 +9,11 @@
 This section is designed to outline the key procedures of each of the pipeline scripts. 
 
 # Scalpart (s01)
-1. Load  an initialized *_eeg.set file
-2. Standard Deviation or quantiles used to reject comically bad epochs (% goes to bad channel)  
-3. Re-reference to interpolated average site of MNI surface: without flagged channels   
-4. High pass filter
-5. Low pass filter
-6. Nearest Neighbour R on epochs, % goes to bad channel
-    * low correlation
-    *  too high
-7. Rank channel - highest correlation removed    
-8. ALL BAD CHANNELS FLAGGED  
-9. Re-reference to interpolated average site of MNI surface: without all flagged channels
-10. Nearest Neighbour R on epochs  for time removal
-    * low correlation only by time segment
-11. Save a *_sa.set file
+ This script features the main preprocessing and cleaning of the data before the ICA process begin. Data is flagged for high standard deveiavtion
+ by channel to remove comically bad channels. The data is then rereferenced to the average site, and high/low pass filtered.
+ Channel neighbor correlations are then calculated to find odd channels and bridged channels. The outermost channel is also flagged to reduce the rank of the data.
+ After another rereference channel correlations are calculated by time epoch and flagged. The file is saved containing the, marks structure, then saved again 
+ with all of the mentioned flags puregd from the data in order to prime it for ICA.
 
 | Variable            | Default in Config File                           | Description |
 |--------------------|--------------------------------------------------|-------------|
