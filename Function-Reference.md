@@ -88,6 +88,11 @@ z     - Typical Z score calculation for distance. Vals and crit options
 ```
 
 ## padflag
+```
+Function which given an array 'flags' of values, prepends and appends a value
+around a given nonzero block of data in the given array.
+This value can be customized via the vararg 'value'. (e.g. 'value',0.5)
+```
 
 ## marks_add_label
 
