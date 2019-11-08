@@ -97,8 +97,25 @@ This value can be customized via the vararg 'value'. (e.g. 'value',0.5)
 ## marks_add_label
 
 ## pop_marks_merge_labels
+```
+Function which takes a variable amount of marks structures and merges
+them into a targeted mark. Typically this is used to merge all
+artefactual labels into a single annotation representing rejected time
+across all reasons.
 
-## marks_epochs2continuous
+Output:
+EEG - Standard EEG structure with marks structure modified
+com - Command ran for the purposes of EEG.history
+
+Input:
+EEG      - Standard EEG structure
+infotype - String; one of: 'time_info', 'chan_info', 'comp_info'
+labels   - Cell array of strings to be merged.
+
+Varargs:
+target_label - String; which label are marks merged into. Default is
+               manual.
+```
 
 ## chan_neighbour_r
 ```
