@@ -11,6 +11,7 @@ The following pages function as a reference manual for the Lossless pipeline.
 * [Pipeline Annotations](Pipeline-Labels)
 * [Directories and Structure](Directories-and-Structure)
 * [Pipeline Scripts and Options](Pipeline-Scripts)
+* [Function Reference](Function-Reference)
 * [Staging Script](Staging-Script)
 * [Context Configuration](Context-Configuration)
 * [Contact Us](Contacting-Us)
