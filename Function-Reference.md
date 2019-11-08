@@ -1,6 +1,7 @@
 This page contains reference documentation for the integral functions of the Lossless pipeline. More explicit documentation can be found on the Vised Marks [wiki](https://github.com/BUCANL/Vised-Marks/wiki) and [tutorial](https://bucanl.github.io/SDC-VISED-MARKS/).
 
 ## chan_variance
+```
 % This function creates data arrays from an epoched EEG structure to eventually
 % be flagged by the marks_array2flags function.
 % Output:
@@ -18,6 +19,7 @@ This page contains reference documentation for the integral functions of the Los
 % 'detrending' - String; one of: 'on', 'off'. Detrend epochs.
 % 'spectrange' - Array of double, length 2. e.g. [0 7].
 %                Only valid for varmeasure spect.
+```
 
 ## marks_array2flags
 
