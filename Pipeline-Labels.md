@@ -14,13 +14,13 @@
 | ------ | -----------------|
 | manual | The interactive label (modified by analysts interactively or by a pipeline decision along with other labels) typically used to indicate which components are considered artefactual for any reason. |
 | ic_rt | Pipeline decision flag indicating that components were not replicated across the three parallel AMICA runs. |
-| brain | ICLabel 0.3 Mark indicating that the component has cortical characteristics. |
-| muscle | ICLabel 0.3 Mark indicating that the component has EMG characteristics. |
-| eye | ICLabel 0.3 Mark indicating that the component has EOG characteristics. |
-| heart | ICLabel 0.3 Mark indicating that the component has ECG characteristics. |
-| line_noise | ICLabel 0.3 Mark indicating that the component has electrical mains noise characteristics. |
-| chan_noise | ICLabel 0.3 Mark indicating that the component has channel independence characteristics. |
-| other | ICLabel 0.3 Mark indicating that the component could not be confidently classified within any other ICLabel classification. |
+| brain | ICLabel 1.0 Mark indicating that the component has cortical characteristics. |
+| muscle | ICLabel 1.0 Mark indicating that the component has EMG characteristics. |
+| eye | ICLabel 1.0 Mark indicating that the component has EOG characteristics. |
+| heart | ICLabel 1.0 Mark indicating that the component has ECG characteristics. |
+| line_noise | ICLabel 1.0 Mark indicating that the component has electrical mains noise characteristics. |
+| chan_noise | ICLabel 1.0 Mark indicating that the component has channel independence characteristics. |
+| other | ICLabel 1.0 Mark indicating that the component could not be confidently classified within any other ICLabel classification. |
 | ambiguous | QC procedure rater markup indicating that the component is difficult to classify as either artefact or not. |
 
 # Time Pipeline Labels
