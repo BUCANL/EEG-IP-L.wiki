@@ -1,10 +1,3 @@
-**Table of Contents**
-
-- [Scalpart (s01)](#scalpart-s01)
-- [Amica (s02, s04a, s04b, s04c)](#Amica-s02-s04a-s04b-s04c)
-- [Compart (s03)](#compart-s03)
-- [Concat and Dipfit (s05)](#concat-and-dipfit-s05)
-
 # Pipeline Scripts
 This section is designed to outline the key procedures of each of the pipeline scripts. 
 
@@ -81,10 +74,10 @@ Versions
 | [amica_ver] | amica15    |   Name of the Amica executable program  version        |
 
 # Compart (s03)
-
-Versions
- * compart_data (s03)
-
+ This script loads the results of the preliminary ICA and uses the
+ standard deviation of the components to flag and remove time that
+ does not fit the model. This will help make the next
+ iteration of Amica more stable. The log likelihood of the model is also ingested for future reference. It then prepares the required parameter files for the parrallel Amicas (s04a, s04b, s04c).
 
 | Variable           | Default in Config                        | Description |
 |--------------------|-------------------------------------------|-------------|
@@ -105,11 +98,8 @@ Versions
 
 ![diag444](/uploads/bc498981a3b21de4b3a2252d4cd1031c/diag444.png)
 
-# Concat and Dipfit (s05)
-
-Versions
- * concat_data (s05)
-
+# Concat and Dipfit (s05) 
+This script combines the results of Amica A,B and C. It takes this information and using ICAtest it determines which components were replicated across runs. Additionally, time sections with high standard deviation, beta, theta and alpha power are marked across time. Other processing includes: dipole fitting, ICLabel classification, and BIDS exporting.
 
 | Variables    | Default in Config       | Description |
 |--------------|-------------------------|-------------|
