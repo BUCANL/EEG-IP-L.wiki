@@ -84,12 +84,12 @@ Versions
 | [in_path]          | derivatives/lossless  |   Path to input and output data files assuming cd = work_path          |
 | [recur_sec]        | 1 |    Recurrence (sec) for artifact detection epoching       |
 | [limit_sec]        | [0 1]   |       Limits (sec) for artifact detection epoching       |
-| [sd_t_meth]          | q  |     Method used for flagging epochs (e.g. 'q' (quantiles), or 'na')        |
-| [sd_t_vals]         | [.3 .7]   |    Percentage trim for confidence intervals during epoch standard deviation criteria (e.g. [.3 .7])   |
-| [sd_t_o]      | 6  |  z threshold for flagging epochs during standard deviation criteria (e.g. 6)           |
-| [sd_t_f_meth]          | fixed  |     Fixed method used for flagging epochs (should be 'fixed')        |
-| [sd_t_f_vals]         |    |    Percentage trim for confidence intervals during epoch standard deviation criteria (e.g. [.3 .7], leave empty for 'fixed')  |
-| [sd_t_f_o] | 0.2  |  z threshold for flagging epochs during fixed standard deviation criteria (e.g. .2)    |
+| [sd_t_meth]          | q  |     Time based mark. This mark is meant to reject periods of time where components display behaviour unlike themselves. See Vised-Marks wiki, [here](https://github.com/BUCANL/Vised-Marks/wiki/Secondary-Function-Reference#outarrayoutindout_distmarks_array2flagsinarrayvarargin)         |
+| [sd_t_vals]         | [.3 .7]   |    Quantile size to determine critical distance. See documentation link above.   |
+| [sd_t_o]      | 6  |   Factor to multiply against critical distance to determine outliers. See documentation link above.            |
+| [sd_t_f_meth]          | fixed  |     Fixed method used for flagging epochs (should be 'fixed'). See Vised-Marks wiki, [here](https://github.com/BUCANL/Vised-Marks/wiki/Secondary-Function-Reference#outarrayoutindout_distmarks_array2flagsinarrayvarargin) .       |
+| [sd_t_f_vals]         |    | Should be left empty for fixed methodology.|
+| [sd_t_f_o] | 0.2  | Flagging specific criteria. Can be interpreted such that 20% of components must all agree that a period of time is artefactual for it to be removed.    |
 | [out_path] | derivatives/lossless   |  Relative path to output data files assuming cd = work_path   |
 | [min_gap_ms] | 2000  |  Minimum time (ms) to allow between periods marked for rejection           |
 | [amica_param_file] | derivatives/lossless/code/misc/amica_default.param | Template amicadefs.param file to modify  |
@@ -104,21 +104,21 @@ This script combines the results of Amica A,B and C. It takes this information a
 | Variables    | Default in Config       | Description |
 |--------------|-------------------------|-------------|
 | [in_path]    | derivatives/lossless |   Relative path to input data files assuming cd = work_path          |
-| [recur_sec]  | 1                       |   Recurrence (sec) for the current artifact detection epoching          |
+| [recur_sec]  | 1                       |   Recurrence (sec) for the current artifact detection epoching          
 | [limit_sec]  | [0 1]                   |   Limits (sec) for the current artifact detection epoching          |
-| [sd_t_meth] | q | Method used for flagging epochs (e.g. 'q' (quantiles), or 'na') |
-| [sd_t_vals] | [.3 .7] | Percentage trim for confidence intervals during epoch standard deviation criteria (e.g. [.3 .7]) |
-| [sd_t_o] | 6 | z threshold for flagging epochs during standard deviation criteria (e.g. 6) |
-| [sd_t_f_meth] | fixed | Fixed method used for flagging epochs (should be 'fixed') |
-| [sd_t_f_vals] |  | Percentage trim for confidence intervals during epoch standard deviation criteria (e.g. [.3 .7], leave empty for 'fixed') |
-| [sd_t_f_o] | 0.2 | z threshold for flagging epochs during fixed standard deviation criteria (e.g. .2) |
-| [min_gap_ms] | 2000  |    Minimum time (ms) to allow between periods marked for rejection         |
-| [icr_crit] | 0.05 | False discovery rate of component replicablilty, measure of sensitivity % |
+| [sd_t_meth]          | q  |     Time based mark. This mark is meant to reject periods of time where components display behaviour unlike themselves. See Vised-Marks wiki, [here](https://github.com/BUCANL/Vised-Marks/wiki/Secondary-Function-Reference#outarrayoutindout_distmarks_array2flagsinarrayvarargin)         |
+| [sd_t_vals]         | [.3 .7]   |    Quantile size to determine critical distance. See documentation link above.   |
+| [sd_t_o]      | 6  |   Factor to multiply against critical distance to determine outliers. See documentation link above.            |
+| [sd_t_f_meth]          | fixed  |     Fixed method used for flagging epochs (should be 'fixed'). See Vised-Marks wiki, [here](https://github.com/BUCANL/Vised-Marks/wiki/Secondary-Function-Reference#outarrayoutindout_distmarks_array2flagsinarrayvarargin) .       |
+| [sd_t_f_vals]         |    | Should be left empty for fixed methodology.|
+| [sd_t_f_o] | 0.2  | Flagging specific criteria. Can be interpreted such that 20% of components must all agree that a period of time is artefactual for it to be removed.    |
+| [min_gap_ms] | 2000  |    Minimum time (ms) to allow between periods marked for rejection.         |
+| [icr_crit] | 0.05 | False discovery rate of component replicablilty, measure of sensitivity. See ISCTest. |
 | [dip_vol] | derivatives/lossless/code/misc/standard_vol.mat | file path/name of the standard volume file used in dipole fitting |
 | [dip_mri] | derivatives/lossless/code/misc/standard_mri.mat | file path/name of the standard MRI file used in dipole fitting |
 | [dip_elc] | derivatives/lossless/code/misc/standard_1020.elc | file path/name of the standard electrode file used in dipole fitting |
-| [dip_transmat] | [0 0 0 0 0 0 1 1 1] | Transformation matrix to apply during dipole fit |
-| [cor_transmat] | [0,0,0,0,0,1.57,1,1,1] | The transformation matrix to apply between dipole fitting to the standard head and performing ICLabel to the EEGLAB default orientation |
+| [dip_transmat] | [0 0 0 0 0 0 1 1 1] | Transformation matrix to apply pre dipole fit. |
+| [cor_transmat] | [0,0,0,0,0,1.57,1,1,1] | Transformation matrix to apply post dipole fit. |
 | [cor_nosedir] | +X | Nose direction of montage to apply between dipole fitting to the standard head and performing ICLabel to the EEGLAB default orientation (e.g. +Y) |
 | [out_path] | derivatives/lossless |    Relative path to output data files assuming cd = work_path      |
 
