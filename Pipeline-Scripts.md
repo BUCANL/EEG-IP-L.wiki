@@ -14,13 +14,13 @@ This section is designed to outline the key procedures of each of the pipeline s
 | [staging_script] | derivatives/lossless/code/scripts/staging_script.m | Script file path/name that creates marks based on events in the raw data file. |
 | [recur_sec]        | 1      |      Recurrence (sec) for artefact detection epoching       |
 | [limit_sec]        | [0 1] |    Limits (sec) for artifact detection epoching         |
-| [sd_t_meth]        | q    | Method used for **identifying** outlying epochs (e.g. 'q' (quantiles), 'z' (z-score), or 'na')           |
-| [sd_t_vals]        | [.3 .7]   | Percentage trim for confidence intervals during epoch std/quantile criteria for **identifying** outlying epochs (e.g. [.3 .7])   |
-| [sd_t_o]        | 6    | threshold for number of standard deviations or quantiles from the mean for **identifying** outlying epochs      |
-| [sd_t_f_meth]        | fixed    | Method used for **flagging** epochs. Can be 'fixed', or a distribution of values ('z-score' or 'q')  |
-| [sd_t_f_vals]        |    |  Percentage trim for confidence intervals during std/quantile criteria for **flagging** outlying epochs (e.g. [.3 .7], leave empty for 'fixed')          |
-| [sd_t_f_o]        | 0.2    | Threshold for **flagging** epochs (percentage for how many flagged channels are required for rejection of an epoch)   |
-| [sd_t_pad]        | 1    | Number of windows to pad onto each side of the ch_sd time flag            |
+| [sd_t_meth]        | q    | Time based mark. See Vised-Marks wiki, [here](https://github.com/BUCANL/Vised-Marks/wiki/Secondary-Function-Reference#outarrayoutindout_distmarks_array2flagsinarrayvarargin)          |
+| [sd_t_vals]        | [.3 .7]   | Quantile size to determine critical distance. See documentation link above.  |
+| [sd_t_o]        | 6    | Factor to multiply against critical distance to determine outliers. See documentation link above.     |
+| [sd_t_f_meth]        | fixed    | See Vised-Marks wiki, [here](https://github.com/BUCANL/Vised-Marks/wiki/Secondary-Function-Reference#outarrayoutindout_distmarks_array2flagsinarrayvarargin) |
+| [sd_t_f_vals]        |    |  Quantile size to determine critical distance. See documentation link above.      |
+| [sd_t_f_o]        | 0.2    | Factor to multiply against critical distance to determine outliers. See documentation link above.    |
+| [sd_t_pad]        | 1    | Number of seconds to pad onto each side of the ch_sd time flag            |
 | [sd_ch_meth]        | q    |  Method used for **identifying** outlying channels (e.g. 'q' (quantiles), 'z' (z-score), or 'na')     |
 | [sd_ch_vals]        | [.3 .7]   | Percentage trim for confidence intervals during channel std/quantile criteria for **identifying** outlying epochs (e.g. [.3 .7])           |
 | [sd_ch_o]        | 6    |  threshold for number of standard deviations or quantiles from the mean for **identifying** outlying channels   |
