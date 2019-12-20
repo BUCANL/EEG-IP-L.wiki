@@ -18,36 +18,36 @@ This section is designed to outline the key procedures of each of the pipeline s
 | [sd_t_vals]        | [.3 .7]   | Quantile size to determine critical distance. See documentation link above.  |
 | [sd_t_o]        | 6    | Factor to multiply against critical distance to determine outliers. See documentation link above.     |
 | [sd_t_f_meth]        | fixed    | See Vised-Marks wiki, [here](https://github.com/BUCANL/Vised-Marks/wiki/Secondary-Function-Reference#outarrayoutindout_distmarks_array2flagsinarrayvarargin) |
-| [sd_t_f_vals]        |    |  Quantile size to determine critical distance. See documentation link above.      |
-| [sd_t_f_o]        | 0.2    | Factor to multiply against critical distance to determine outliers. See documentation link above.    |
+| [sd_t_f_vals]        |    |  Leave empty for fixed. See above documentation for other methods.      |
+| [sd_t_f_o]        | 0.2    | Fixed specific criteria. Interpretation is that 20% of channels must agree that time period is an outlier to be rejected.    |
 | [sd_t_pad]        | 1    | Number of seconds to pad onto each side of the above flag time flag            |
 | [sd_ch_meth]        | q    |  Channels based mark. Marks channels with high standard deviation across time for rejection. See Vised-Marks wiki, [here](https://github.com/BUCANL/Vised-Marks/wiki/Secondary-Function-Reference#outarrayoutindout_distmarks_array2flagsinarrayvarargin)     |
-| [sd_ch_vals]        | [.3 .7]   | Percentage trim for confidence intervals during channel std/quantile criteria for **identifying** outlying epochs (e.g. [.3 .7])           |
-| [sd_ch_o]        | 6    |  threshold for number of standard deviations or quantiles from the mean for **identifying** outlying channels   |
-| [sd_ch_f_meth]        | fixed    | Method used for **flagging** channels. Can be 'fixed', or a distribution of values ('z-score' or 'q')    |
-| [sd_ch_f_vals]        |    |  Percentage trim for confidence intervals during std/quantile criteria for **flagging** outlying channels (e.g. [.3 .7], leave empty for 'fixed')     |
-| [sd_ch_f_o]        | 0.2    | Threshold for **flagging** channels (percentage for how many flagged epochs are required for rejection of a channel) |           
+| [sd_ch_vals]        | [.3 .7]   | Quantile size to determine critical distance. See documentation link above.         |
+| [sd_ch_o]        | 6    | Factor to multiply against critical distance to determine outliers. See documentation link above.  |
+| [sd_ch_f_meth]        | fixed    | See Vised-Marks wiki, [here](https://github.com/BUCANL/Vised-Marks/wiki/Secondary-Function-Reference#outarrayoutindout_distmarks_array2flagsinarrayvarargin)   |
+| [sd_ch_f_vals]        |    |  Leave empty for fixed. See above documentation for other methods.     |
+| [sd_ch_f_o]        | 0.2    | Fixed criteria flagging. Interpretation is that a channel must have outlier behaviour 20% of the time to be rejected. See documentation link above.|           
 | [ref_loc_file]     | derivatives/lossless/code/misc/standard_1020_bucanl19.elc | Name of file containing the reference locations (including the relative path)	  |
 | [low_bound_hz]     |  1   |   Lower bound of the filter bass-band          |
 | [high_bound_hz]    |    |  Upper bound of the filter bass-band            |
 | [save_f_res]         | 1 |  1 if you want to save the filter residuals           |
 | [n_nbr_ch]    | 3    |  Number of channels to use in nearest neighbour r calculation (for channel criteria)           |
-| [r_ch_meth] | q | Method used for flagging low r channels (e.g. 'q' (quantiles), or 'na') |
+| [r_ch_meth] | q | Method used for flagging low r channels. See [here](https://github.com/BUCANL/Vised-Marks/wiki/Secondary-Function-Reference#eegm_neigbr_rchandistychan_win_sdchan_neighbour_reegnneigbrmethodvarargin)|
 | [r_ch_vals] | [.3 .7] | Percentage trim for confidence intervals during low r channel standard deviation criteria (e.g. [.3 .7]) |
-| [r_ch_o] | 6 | z threshold for flagging channel during neighbour r criteria (e.g. 3) |
+| [r_ch_o] | 6 | Factor to multiply against critical distance to determine outliers. See documentation link above.|
 | [r_ch_f_meth] | fixed | Fixed method used for flagging low r channels (should be 'fixed') |
-| [r_ch_f_vals] |  | Percentage trim for confidence intervals during low r channel standard deviation criteria (e.g. [.3 .7], leave empty for 'fixed') |
-| [r_ch_f_o] | 0.2 | z threshold for flagging channel during fixed neighbour r criteria (e.g. 3) |
+| [r_ch_f_vals] |  |Leave empty for fixed. See above documentation for other methods. |
+| [r_ch_f_o] | 0.2 | Flagging specific criteria. Interpretation is that a channel must be unlike other channels greater than 20% of the time to be rejected. |
 | [bridge_trim]      | 40  | Percentage trim for z calculation of bridged channels (e.g. 40 = 20% top and bottom)  |
 | [bridge_z]         | 6  |   z threshold for flagging channel during bridging criteria           |
 | [n_nbr_t]   | 3  | Number of channels to use in nearest neighbour r calculation (for epoch criteria)    |
-| [r_t_meth]        | q    | Method used for flagging low r epochs (e.g. 'q' (quantiles), or 'na')           |
-| [r_t_vals]        | [.3 .7]   | Percentage trim for confidence intervals during low r epoch standard deviation criteria (e.g. [.3 .7])          |
-| [r_t_o]        | 6    | z threshold for flagging epochs during neighbour r criteria (e.g. 3)            |
+| [r_t_meth]        | q    | See Vised-Marks wiki, [here](https://github.com/BUCANL/Vised-Marks/wiki/Secondary-Function-Reference#outarrayoutindout_distmarks_array2flagsinarrayvarargin)          |
+| [r_t_vals]        | [.3 .7]   | Quantile size to determine critical distance. See documentation link above.           |
+| [r_t_o]        | 6    | Factor to multiply against critical distance to determine outliers. See documentation link above.          |
 | [r_t_f_meth]        | fixed    | Fixed method used for flagging low r epochs (should be 'fixed')           |
-| [r_t_f_vals]        |    | Percentage trim for confidence intervals during low r epoch standard deviation criteria (e.g. [.3 .7], leave empty for 'fixed')          |
-| [r_t_f_o]        | 0.2    | z threshold for flagging epochs during fixed neighbour r criteria           |
-| [min_gap_ms] | 2000 | Minimum time (ms) to allow between periods marked for rejection |
+| [r_t_f_vals]        |    | Leave empty for fixed. See above documentation for other methods.        |
+| [r_t_f_o]        | 0.2    | Flagging specific criteria. Interpretation is that a channel is bridged if highly like other channels 20% of the time.         |
+| [min_gap_ms] | 2000 | Minimum time (ms) to allow between periods marked for rejection. These short periods will be marked as mark_gap. |
 | [out_path]         | []  | Relative path to output data files assuming cd = work_path            |
 | [amica_param_file] | derivatives/lossless/code/misc/amica15_default.param | template amicadefs.param file to modify     |
 | [amica_threads_s02] | 8 | number of threads to use for running s02 Amica script |
