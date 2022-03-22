@@ -1,3 +1,7 @@
+# Annotation Data Structure
+
+In EEGLAB, the pipeline annotations are stored within the EEG data structure. The variable `EEG.marks` contains time_info, chan_info, and comp_info fields that store the time, channel, and component annotations, respectively. These fields contain information about the label, colour, and flags for each annotation. The label is the name of the annotation and the colour is the RGB values for visually plotting the annotation. The flags array for channel, component and binary time annotations has either a 1 or 0 for each data point that indicates if the annotation is present (value of 1)  for that data point or not (value of 0). For continuous time annotations, the flags array contains a unique value for each data point. The size of `EEG.marks.time_info(i).flags` is the number of time points (EEG.pnts), the size of the `EEG.marks.chan_info(i).flags` is the number of channels, and the size of `EEG.marks.comp_info(i).flags` is the number of components.
+
 # Channel Pipeline Labels 
 
 | Label | Description |
